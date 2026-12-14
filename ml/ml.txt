@@ -6,7 +6,7 @@ FEATURE ENGINEERING
 - Filter out anomalies (incomplete, too high or too low altitude start)
 
 ML:
-- Nearest neighbors with trainable horizontal distance penalty and vertical distance penalty + prior (by altitude band?) alone as a baseline
-- Check models that can draw a sharp decision function around the in condition area (fall back to synthetic negative examples otherwise) - use as second model
-- Try a blend of both 
+- Basline predictor with static features, including for weather
+- Check models that can draw a sharp decision function around the in condition area (fall back to synthetic negative examples otherwise)
+- Blend with nearest neighbors with trainable horizontal distance penalty and vertical distance penalty + prior (by altitude band?) alone as a baseline
 - try time series embedding as new feature

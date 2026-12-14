@@ -126,6 +126,8 @@ The run ends with a `weather.summary` log line: pending, written, left, counts p
 
 All tables are created by this project's own Alembic history ([outing_weather/migrations/](../weather_scraper/outing_weather/migrations/)), whose revision is kept in `alembic_version_weather`. The c2c tables are not touched, and each Alembic environment ignores the other's tables.
 
+The entity-relationship diagram of these tables and of the c2c tables they reference is in [c2c_postgres_erd.md](c2c_postgres_erd.md), with every column, the constraints and the migration history.
+
 | Table | Key | Content |
 |---|---|---|
 | `weather_altitude_rules` | `rule_id` | The 5 rules above (seeded by the migration) |

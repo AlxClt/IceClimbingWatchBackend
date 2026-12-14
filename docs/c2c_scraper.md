@@ -7,7 +7,7 @@ All the code is in [c2c_scraper/](../c2c_scraper/), which is also the Docker bui
 - Scraper: [c2c_scraper/c2c/scraper.py](../c2c_scraper/c2c/scraper.py) (`C2CScraper`, `C2CApiCallIterator`)
 - Entrypoint: [c2c_scraper/main.py](../c2c_scraper/main.py)
 - Parsing helpers: [c2c_scraper/c2c/parsing.py](../c2c_scraper/c2c/parsing.py)
-- DB layer: [c2c_scraper/c2c/db.py](../c2c_scraper/c2c/db.py), [c2c_scraper/c2c/schema.py](../c2c_scraper/c2c/schema.py)
+- DB layer: [c2c_scraper/c2c/db.py](../c2c_scraper/c2c/db.py), [c2c_scraper/c2c/schema.py](../c2c_scraper/c2c/schema.py) (diagram: [c2c_postgres_erd.md](c2c_postgres_erd.md))
 - Config: [c2c_scraper/c2c/config.json](../c2c_scraper/c2c/config.json)
 - Logging: [c2c_scraper/c2c/logging_config.py](../c2c_scraper/c2c/logging_config.py)
 
@@ -167,69 +167,7 @@ The schema is managed by Alembic. Migrations live in [c2c_scraper/c2c/migrations
 
 ### Entity-relationship diagram
 
-Defined in [c2c_scraper/c2c/schema.py](../c2c_scraper/c2c/schema.py) (as of revision `0002`). The three `*_mapping` tables are many-to-many join tables whose primary key is the pair of foreign keys. Columns are nullable unless marked `NOT NULL`. Alembic's `alembic_version` table is not shown.
-
-```mermaid
-erDiagram
-    routes ||--o{ outings_mapping : "has"
-    outings ||--o{ outings_mapping : "reports on"
-    routes ||--o{ orientation_mapping : "faces"
-    orientations ||--o{ orientation_mapping : ""
-    routes ||--o{ countries_mapping : "located in"
-    countries ||--o{ countries_mapping : ""
-
-    routes {
-        int route_id PK
-        string name
-        float lat "NOT NULL"
-        float lon "NOT NULL"
-        int snow_ice_mixed "1 or NULL"
-        int mountain_climbing "1 or NULL"
-        int ice_climbing "1 or NULL"
-        int elevation_min
-        int elevation_max
-        int difficulties_height
-        int height_diff_difficulties
-        string glacier
-        string global_rating
-        string ice_rating
-        string mixed_rating
-        string rock_free_rating
-        date last_updated
-    }
-
-    outings {
-        int outing_id PK
-        date date "NOT NULL"
-        string conditions
-        date last_updated
-    }
-
-    outings_mapping {
-        int route_id PK, FK
-        int outing_id PK, FK
-    }
-
-    orientations {
-        int orientation_id PK
-        string orientation UK "NOT NULL"
-    }
-
-    orientation_mapping {
-        int route_id PK, FK
-        int orientation_id PK, FK
-    }
-
-    countries {
-        int country_id PK
-        string countryName UK
-    }
-
-    countries_mapping {
-        int route_id PK, FK
-        int country_id PK, FK
-    }
-```
+The diagram of the whole database, with the outing weather scraper's tables that reference `routes` and `outings`, is in [c2c_postgres_erd.md](c2c_postgres_erd.md) (columns, keys, constraints, and the migrations of both projects). The three `*_mapping` tables are many-to-many join tables whose primary key is the pair of foreign keys.
 
 ### Route fields
 

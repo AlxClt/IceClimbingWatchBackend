@@ -1,0 +1,31 @@
+{
+    "filter_values_outside":
+        {
+            "route_inferred_altitude_start_m":[700, 2600],
+            "route_altitude_precision":[0,4],
+            "outingyear":[2000, 3000]
+        },
+    "keep_only":
+        {
+            "outingmonth": [1,2,3,4,11,12]
+        },
+    "drop":
+        {
+            "ice_rating": ["1","2"]
+        },
+    "aggregate":
+        {
+            "conditions": {"awful": "poor"},
+            "global_rating": {
+                "5+": "5+_and_more",
+                "6": "5+_and_more",
+                "6+": "5+_and_more",
+                "7": "5+_and_more"
+            },
+            "orientation": {
+                "SE": "S_sector",
+                "SW": "S_sector",
+                "S": "S_sector"
+            }
+        }
+}
